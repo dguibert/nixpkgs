@@ -6,9 +6,9 @@
   doxygen,
   eigen,
   fetchFromGitHub,
-  fetchpatch,
   fmt,
   graphviz,
+  gtest,
   gts,
   hdf5,
   libGLU,
@@ -62,13 +62,13 @@ in
 freecad-utils.makeCustomizable (
   stdenv.mkDerivation (finalAttrs: {
     pname = "freecad";
-    version = "1.1.4";
+    version = "26.3";
 
     src = fetchFromGitHub {
       owner = "FreeCAD";
       repo = "FreeCAD";
       tag = finalAttrs.version;
-      hash = "sha256-VB2jxacRtpLeVaCMuHqGDzNZKx5wqOJXYlbJEpDXB70=";
+      hash = "sha256-1k41ieCuHppbJJ1obbg0FowaMXXGGFhwaO1qUvRQgQo=";
       fetchSubmodules = true;
     };
 
@@ -86,6 +86,7 @@ freecad-utils.makeCustomizable (
       eigen
       fmt
       gts
+      gtest
       hdf5
       libGLU
       libxmu
@@ -108,12 +109,6 @@ freecad-utils.makeCustomizable (
 
     patches = [
       ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
-      (fetchpatch {
-        # PythonWrapper.cpp: add missing include for PySide 6.12
-        # https://github.com/FreeCAD/FreeCAD/pull/33408
-        url = "https://github.com/FreeCAD/FreeCAD/commit/636365fd4a30e017c76ef6a44cf045e77ec5e632.patch";
-        hash = "sha256-+7zdFhxtACzoBZoXVnHBJ+1bax4dd+HHiVKNsoO+jzw=";
-      })
     ];
 
     postPatch = ''
