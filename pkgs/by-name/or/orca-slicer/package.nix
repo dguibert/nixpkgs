@@ -268,8 +268,8 @@ clangStdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     rm $out/LICENSE.txt
 
-    # Headers and CMake files installed by the vendored stb_dxt library
-    rm -r $out/include $out/lib
+    # Remove headers and CMake files if installed by the vendored stb_dxt library
+    rm -rf $out/include $out/lib
 
     # The configured uv path is used at runtime; avoid shipping a second copy.
     ln -sf ${lib.getExe uv} $out/share/OrcaSlicer/tools/uv/uv
